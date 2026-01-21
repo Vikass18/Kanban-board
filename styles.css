@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    scroll-behavior: smooth;
+}
+
+:root {
+    /* color variables */
+    --bg-color: #000000;
+    --primary-text-color: #f4f4f4;
+    --bg-button-color: #1E90FF;
+    --delete-button-color: #FF4500;
+    --bg-task-column: #1c1f1f;
+    --bg-task-item: #2c2f2f;
+
+    /* padding variables */
+    --nav-padding: 15px 30px;
+    --section-padding: 15px 30px;
+    --padding-s: 5px;
+    --padding-m: 10px;
+    --padding-l: 15px;
+    --padding-xl: 20px;
+    --padding-xxl: 30px;
+
+    /* border variables */
+    --border-radius-s: 8px;
+    --border-radius-m: 12px;
+    --border-radius-l: 16px;
+
+
+
+}
+
+html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+}
+
+main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    padding: var(--nav-padding);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-color);
+}
+
+nav button {
+    padding: var(--padding-m) var(--padding-l);
+    background-color: var(--bg-button-color);
+    color: var(--primary-text-color);
+    border: none;
+    border-radius: var(--border-radius-m);
+    cursor: pointer;
+}
+
+section {
+    padding: var(--section-padding);
+    display: flex;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: var(--padding-xxl);
+    min-height: 0;
+}
+
+section .task-column {
+    background-color: var(--bg-task-column);
+    flex-grow: 1;
+    width: 100%;
+    padding: var(--padding-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    overflow-y: auto;
+    max-height: 100%;
+    scroll-behavior: smooth;
+    touch-action: manipulation;
+    overscroll-behavior: contain;
+}
+
+/* Scrollbar Styling */
+section .task-column::-webkit-scrollbar {
+    width: 6px;
+}
+
+section .task-column::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: var(--border-radius-m);
+}
+
+section .task-column::-webkit-scrollbar-thumb {
+    background: rgba(30, 144, 255, 0.4);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+section .task-column::-webkit-scrollbar-thumb:hover {
+    background: rgba(30, 144, 255, 0.7);
+}
+
+section .task-column {
+    scrollbar-color: rgba(30, 144, 255, 0.4) transparent;
+    scrollbar-width: thin;
+}
+
+section .task-column.hover-over {
+    border: 2px dotted var(--primary-text-color);
+    scale: 1.04;
+    transition: all 0.3s ease;
+}
+
+section .task-column .heading {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-task-column);
+    padding: var(--padding-m) 0;
+    z-index: 0;
+    border-bottom: 1px solid rgba(244, 244, 244, 0.1);
+}
+
+section .task-column .task {
+    background-color: var(--bg-task-item);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-s);
+    cursor: grab;
+    z-index: inherit;
+}
+
+section .task-column .task button {
+    align-self: flex-end;
+    padding: var(--padding-s) var(--padding-m);
+    background-color: var(--delete-button-color);
+    color: var(--primary-text-color);
+    border: none;
+    outline: none;
+    border-radius: var(--border-radius-s);
+    cursor: pointer;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal .bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal .center {
+    background-color: var(--bg-task-item);
+    padding: var(--padding-xxl);
+    border-radius: var(--border-radius-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    z-index: 10;
+}
+
+.modal .center input,
+.modal .center textarea {
+    padding: var(--padding-m);
+    border: none;
+    border-radius: var(--border-radius-s);
+    outline: none;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: none;
+    background-color: #3a3d3d;
+    color: var(--primary-text-color);
+}
+
+.modal .center button {
+    padding: var(--padding-m) var(--padding-l);
+    background-color: var(--bg-button-color);
+    color: var(--primary-text-color);
+    border: none;
+    outline: none;
+    border-radius: var(--border-radius-m);
+    cursor: pointer;
+    width: fit-content;
+    align-self: center;
+}
+
+
+@media (max-width: 768px) {
+    nav {
+        padding: var(--padding-m) var(--padding-l);
+    }
+
+    nav button {
+        padding: var(--padding-m) var(--padding-l);
+        font-size: 0.9rem;
+    }
+
+    section {
+        flex-direction: column;
+        padding: var(--padding-m);
+        gap: var(--padding-l);
+    }
+
+    section .task-column {
+        min-height: 300px;
+        width: 100%;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    section .task-column .heading {
+        font-size: 0.9rem;
+    }
+
+    .modal .center {
+        padding: var(--padding-l);
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .modal .center input,
+    .modal .center textarea {
+        padding: var(--padding-m);
+        font-size: 1rem;
+    }
+
+    section .task-column .task {
+        padding: var(--padding-m);
+    }
+
+    section .task-column .task h2 {
+        font-size: 1rem;
+    }
+
+    section .task-column .task p {
+        font-size: 0.9rem;
+    }
+
+    /* Remove hover effects on mobile */
+    section .task-column.hover-over {
+        border: none;
+        scale: 1;
+    }
+}
